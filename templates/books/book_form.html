@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} | BOOKLOOP{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-heading"><p class="eyebrow">SHARE KNOWLEDGE</p><h1>{{ heading|upper }}.</h1><p>Add accurate details so another student can find the right resource.</p></div>
+<form method="post" class="form-card" novalidate>{% csrf_token %}
+  {% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>{% endfor %}
+  {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+  <button class="button button-dark button-full" type="submit">Save listing</button>
+</form></section>
+{% endblock %}
